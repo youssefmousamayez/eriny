@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Find The Real YES 😏</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      font-family: Arial;
+      text-align: center;
+      color: white;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    #buttonsContainer {
+      display: grid;
+      grid-template-columns: repeat(5, 80px);
+      gap: 15px;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    button {
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: #ff4b7d;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    #videoContainer {
+      position: fixed;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      max-width: 900px;
+      display: none;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translate(-50%, 50px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+
+    /* ستايل الإيموجيز */
+    .emoji {
+      position: fixed;
+      font-size: 30px;
+      pointer-events: none;
+      animation: fly 1.5s forwards;
+    }
+
+    @keyframes fly {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-300px) scale(2) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<h2 id="text">Press YES to unlock your surprise 😏</h2>
+
+<div id="buttonsContainer"></div>
+
+<div id="videoContainer">
+  <video controls autoplay>
+    <source src="VID-20260214-WA0083.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- صوت احتفالي -->
+<audio id="partySound" src="https://www.soundjay.com/buttons/sounds/button-10.mp3"></audio>
+
+<script>
+  const container = document.getElementById("buttonsContainer");
+  const correctIndex = Math.floor(Math.random() * 20);
+  const sound = document.getElementById("partySound");
+  const emojis = ["🎉","🥳","✨","💥","🌈","💖","😎","🍾","🎊"];
+
+  for (let i = 0; i < 20; i++) {
+    let btn = document.createElement("button");
+    btn.innerText = "YES";
+
+    btn.onclick = function() {
+      if (i === correctIndex) {
+        document.getElementById("text").innerHTML = "You found the REAL YES 🎉";
+
+        // شغل الصوت
+        sound.currentTime = 0;
+        sound.play();
+
+        // خلي الإيموجيز يطيروا
+        for (let j = 0; j < 30; j++) {
+          let emoji = document.createElement("div");
+          emoji.classList.add("emoji");
+          emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+          emoji.style.left = Math.random() * window.innerWidth + "px";
+          emoji.style.top = window.innerHeight + "px";
+          document.body.appendChild(emoji);
+
+          // شيل الإيموجي بعد انتهاء الأنيميشن
+          setTimeout(() => emoji.remove(), 1500);
+        }
+
+        container.style.display = "none";
+        document.getElementById("videoContainer").style.display = "block";
+
+      } else {
+        btn.disabled = true;
+        btn.style.opacity = 0.4;
+        document.getElementById("text").innerHTML = "Nope 😏 Try again...";
+      }
+    };
+
+    container.appendChild(btn);
+  }
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
